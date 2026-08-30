@@ -3,11 +3,19 @@
     <div class="flex flex-col">
         <div class="relative main-input w-full mb-3">
             <button
-                class="absolute right-1 top-1 z-10 cursor-pointer select-none rounded bg-pink-500 px-4 py-2 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none"
+                class="absolute right-1 top-1 z-10 cursor-pointer select-none rounded bg-pink-500 px-4 py-2 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none btn-add"
                 type="button"
                 @click="addFunction"
             >
                 ADD
+            </button>
+
+            <button
+                class="absolute right-1 top-1 z-10 cursor-pointer select-none rounded bg-pink-500 px-4 py-2 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none hidden btn-clear"
+                type="button"
+                @click="clearUrl"
+            >
+                Clear
             </button>
 
             <input
@@ -40,48 +48,59 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+    import { ref } from 'vue';
 
-const urlVal = ref('');
-const srcVal = ref('');
+    const urlVal = ref('');
+    const srcVal = ref('');
 
-const addFunction = () => {
-    if (!urlVal.value.trim()) {
-        srcVal.value = '';
-        return;
-    }
-
-    try {
-        const url = new URL(urlVal.value.trim());
-
-        let videoId = '';
-
-        // https://www.youtube.com/watch?v=VIDEO_ID
-        if (
-            url.hostname === 'www.youtube.com' ||
-            url.hostname === 'youtube.com'
-        ) {
-            videoId = url.searchParams.get('v') || '';
-        }
-
-        // https://youtu.be/VIDEO_ID
-        else if (url.hostname === 'youtu.be') {
-            videoId = url.pathname.substring(1);
-        }
-
-        // Invalid URL
-        if (!videoId) {
+    const addFunction = () => {
+        if (!urlVal.value.trim()) {
             srcVal.value = '';
             return;
         }
 
-        // Set the iframe source
-        srcVal.value = `https://www.youtube.com/embed/${videoId}`;
+        try {
+            const url = new URL(urlVal.value.trim());
 
-    } catch (error) {
-        srcVal.value = '';
+            let videoId = '';
+
+            // https://www.youtube.com/watch?v=VIDEO_ID
+            if (
+                url.hostname === 'www.youtube.com' ||
+                url.hostname === 'youtube.com'
+            ) {
+                videoId = url.searchParams.get('v') || '';
+            }
+
+            // https://youtu.be/VIDEO_ID
+            else if (url.hostname === 'youtu.be') {
+                videoId = url.pathname.substring(1);
+            }
+
+            // Invalid URL
+            if (!videoId) {
+                srcVal.value = '';
+                return;
+            }
+
+            // Set the iframe source
+            srcVal.value = `https://www.youtube.com/embed/${videoId}`;
+
+            document.querySelector('.btn-add').style.display = 'none';
+            document.querySelector('.btn-clear').style.display = 'block';
+
+        } catch (error) {
+            srcVal.value = '';
+        }
+
+    };
+    const clearUrl = () => {
+        if(urlVal.value){
+            urlVal.value = '';
+            document.querySelector('.btn-add').style.display = 'block';
+            document.querySelector('.btn-clear').style.display = 'none';
+        }
     }
-};
 </script>
 
 <style>
