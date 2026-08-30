@@ -1,4 +1,3 @@
-```vue
 <template>
     <div class="flex flex-col">
         <div class="relative main-input w-full mb-3">
@@ -108,4 +107,3 @@
     margin: auto;
 }
 </style>
-```
