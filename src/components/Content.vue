@@ -2,7 +2,9 @@
     <div class="flex flex-col">
         <div class="flex gap-1 w-full mb-3">
             <div class="youtube-logo">
-                <a href="https://www.youtube.com" target="_blank">
+                <a :href="urlVal ? `https://www.youtube.com/results?search_query=${urlVal}` : 'https://www.youtube.com'"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="" width="64px">
                 </a>
             </div>
