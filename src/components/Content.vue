@@ -1,29 +1,36 @@
 <template>
     <div class="flex flex-col">
-        <div class="relative main-input w-full mb-3">
-            <button
-                class="absolute right-1 top-1 z-10 cursor-pointer select-none rounded bg-pink-500 px-4 py-2 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none btn-add"
-                type="button"
-                @click="addFunction"
-            >
-                ADD
-            </button>
+        <div class="flex gap-1 w-full mb-3">
+            <div class="youtube-logo">
+                <a href="https://www.youtube.com" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="" width="64px">
+                </a>
+            </div>
+            <div class="w-full h-full relative main-input">
+                <button
+                    class="absolute right-1 top-1 z-10 cursor-pointer select-none rounded bg-pink-500 px-4 py-2 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none btn-add"
+                    type="button"
+                    @click="addFunction"
+                >
+                    ADD
+                </button>
 
-            <button
-                class="absolute right-1 top-1 z-10 cursor-pointer select-none rounded bg-pink-500 px-4 py-2 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none hidden btn-clear"
-                type="button"
-                @click="clearUrl"
-            >
-                Clear
-            </button>
+                <button
+                    class="absolute right-1 top-1 z-10 cursor-pointer select-none rounded bg-pink-500 px-4 py-2 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none hidden btn-clear"
+                    type="button"
+                    @click="clearUrl"
+                >
+                    Clear
+                </button>
 
-            <input
-                type="url"
-                class="peer h-full w-full rounded-[7px] border border-gray-200 bg-gray-100 px-3 py-2.5 pr-20 font-sans text-sm font-normal text-gray-900 outline-none"
-                placeholder="Enter YouTube URL"
-                v-model="urlVal"
-                @keyup.enter="addFunction"
-            />
+                <input
+                    type="url"
+                    class="peer h-full w-full rounded-[7px] border border-gray-200 bg-gray-100 px-3 py-2.5 pr-20 font-sans text-sm font-normal text-gray-900 outline-none"
+                    placeholder="Enter YouTube URL"
+                    v-model="urlVal"
+                    @keyup.enter="addFunction"
+                />
+            </div>
         </div>
 
         <iframe
