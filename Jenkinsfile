@@ -9,7 +9,7 @@ pipeline {
                 echo 'Building the application...'
 
                 script {
-                    def x = 3 > 2 ? 'Yes!' : 'No'
+                    def x = 1 > 2 ? 'Yes!' : 'No.'
                     echo x
                 }
             }
