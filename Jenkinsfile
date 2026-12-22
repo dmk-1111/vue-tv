@@ -7,6 +7,11 @@ pipeline {
         stage('build') {
             steps {
                 echo 'Building the application...'
+
+                script {
+                    const x = 3 > 2 ? 'Yes' : 'No'
+                    echo x
+                }
             }
         }
         stage('test') {
